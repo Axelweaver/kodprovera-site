@@ -43,24 +43,72 @@
         <p class="stores"><span class="badge">App Store</span><span class="badge">Google Play</span> Скоро в App Store и Google Play.</p>
       </div>
     </section>
-    <h2 class="shots-title">iPhone</h2>
-    <div class="shots" tabindex="0" aria-label="iPhone">
-        <picture><source srcset="../assets/shots/ios_6.9/ru_1_payment_info.webp" type="image/webp"><img src="../assets/shots/ios_6.9/ru_1_payment_info.jpg" width="212" height="460" style="height:460px" loading="lazy" decoding="async" alt=""></picture>
-        <picture><source srcset="../assets/shots/ios_6.9/ru_2_cashier_form.webp" type="image/webp"><img src="../assets/shots/ios_6.9/ru_2_cashier_form.jpg" width="212" height="460" style="height:460px" loading="lazy" decoding="async" alt=""></picture>
-        <picture><source srcset="../assets/shots/ios_6.9/ru_3_cashier_form_landscape.webp" type="image/webp"><img src="../assets/shots/ios_6.9/ru_3_cashier_form_landscape.jpg" width="565" height="260" style="height:260px" loading="lazy" decoding="async" alt=""></picture>
-        <picture><source srcset="../assets/shots/ios_6.9/ru_4_cashier_qr.webp" type="image/webp"><img src="../assets/shots/ios_6.9/ru_4_cashier_qr.jpg" width="212" height="460" style="height:460px" loading="lazy" decoding="async" alt=""></picture>
-        <picture><source srcset="../assets/shots/ios_6.9/ru_5_file_bills.webp" type="image/webp"><img src="../assets/shots/ios_6.9/ru_5_file_bills.jpg" width="212" height="460" style="height:460px" loading="lazy" decoding="async" alt=""></picture>
-        <picture><source srcset="../assets/shots/ios_6.9/ru_6_history.webp" type="image/webp"><img src="../assets/shots/ios_6.9/ru_6_history.jpg" width="212" height="460" style="height:460px" loading="lazy" decoding="async" alt=""></picture>
-    </div>
-    <h2 class="shots-title">Android</h2>
-    <div class="shots" tabindex="0" aria-label="Android">
-        <picture><source srcset="../assets/shots/android/ru_1_payment_info.webp" type="image/webp"><img src="../assets/shots/android/ru_1_payment_info.jpg" width="230" height="460" style="height:460px" loading="lazy" decoding="async" alt=""></picture>
-        <picture><source srcset="../assets/shots/android/ru_2_cashier_form.webp" type="image/webp"><img src="../assets/shots/android/ru_2_cashier_form.jpg" width="230" height="460" style="height:460px" loading="lazy" decoding="async" alt=""></picture>
-        <picture><source srcset="../assets/shots/android/ru_3_cashier_form_landscape.webp" type="image/webp"><img src="../assets/shots/android/ru_3_cashier_form_landscape.jpg" width="520" height="260" style="height:260px" loading="lazy" decoding="async" alt=""></picture>
-        <picture><source srcset="../assets/shots/android/ru_4_cashier_qr.webp" type="image/webp"><img src="../assets/shots/android/ru_4_cashier_qr.jpg" width="230" height="460" style="height:460px" loading="lazy" decoding="async" alt=""></picture>
-        <picture><source srcset="../assets/shots/android/ru_5_file_bills.webp" type="image/webp"><img src="../assets/shots/android/ru_5_file_bills.jpg" width="230" height="460" style="height:460px" loading="lazy" decoding="async" alt=""></picture>
-        <picture><source srcset="../assets/shots/android/ru_6_history.webp" type="image/webp"><img src="../assets/shots/android/ru_6_history.jpg" width="230" height="460" style="height:460px" loading="lazy" decoding="async" alt=""></picture>
-    </div>
+    <section class="carousel" aria-roledescription="carousel" aria-label="Скриншоты">
+      <ul class="slides" tabindex="0">
+        <li class="slide" role="group" aria-roledescription="slide" aria-label="Скриншот 1 из 6"><picture><source srcset="../assets/shots/ios_6.9/ru_1_payment_info.webp" type="image/webp"><img src="../assets/shots/ios_6.9/ru_1_payment_info.jpg" width="249" height="541" decoding="async" alt=""></picture></li>
+        <li class="slide" role="group" aria-roledescription="slide" aria-label="Скриншот 2 из 6"><picture><source srcset="../assets/shots/ios_6.9/ru_2_cashier_form.webp" type="image/webp"><img src="../assets/shots/ios_6.9/ru_2_cashier_form.jpg" width="249" height="541" decoding="async" alt=""></picture></li>
+        <li class="slide wide" role="group" aria-roledescription="slide" aria-label="Скриншот 3 из 6"><picture><source srcset="../assets/shots/ios_6.9/ru_3_cashier_form_landscape.webp" type="image/webp"><img src="../assets/shots/ios_6.9/ru_3_cashier_form_landscape.jpg" width="510" height="235" loading="lazy" decoding="async" alt=""></picture></li>
+        <li class="slide" role="group" aria-roledescription="slide" aria-label="Скриншот 4 из 6"><picture><source srcset="../assets/shots/ios_6.9/ru_4_cashier_qr.webp" type="image/webp"><img src="../assets/shots/ios_6.9/ru_4_cashier_qr.jpg" width="249" height="541" loading="lazy" decoding="async" alt=""></picture></li>
+        <li class="slide" role="group" aria-roledescription="slide" aria-label="Скриншот 5 из 6"><picture><source srcset="../assets/shots/ios_6.9/ru_5_file_bills.webp" type="image/webp"><img src="../assets/shots/ios_6.9/ru_5_file_bills.jpg" width="249" height="541" loading="lazy" decoding="async" alt=""></picture></li>
+        <li class="slide" role="group" aria-roledescription="slide" aria-label="Скриншот 6 из 6"><picture><source srcset="../assets/shots/ios_6.9/ru_6_history.webp" type="image/webp"><img src="../assets/shots/ios_6.9/ru_6_history.jpg" width="249" height="541" loading="lazy" decoding="async" alt=""></picture></li>
+      </ul>
+      <button type="button" class="nav prev" aria-label="Предыдущий скриншот" hidden>‹</button>
+      <button type="button" class="nav next" aria-label="Следующий скриншот" hidden>›</button>
+      <div class="dots" hidden><button type="button" aria-label="Скриншот 1 из 6"><span></span></button><button type="button" aria-label="Скриншот 2 из 6"><span></span></button><button type="button" aria-label="Скриншот 3 из 6"><span></span></button><button type="button" aria-label="Скриншот 4 из 6"><span></span></button><button type="button" aria-label="Скриншот 5 из 6"><span></span></button><button type="button" aria-label="Скриншот 6 из 6"><span></span></button></div>
+      <script>(() => {
+  const root = document.currentScript.closest('.carousel');
+  const track = root.querySelector('.slides');
+  const slides = [...track.children];
+  const prev = root.querySelector('.prev');
+  const next = root.querySelector('.next');
+  const dotBox = root.querySelector('.dots');
+  const dots = [...dotBox.children];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let current = 0;
+  const centre = (el) => el.offsetLeft + el.offsetWidth / 2;
+  const max = () => track.scrollWidth - track.clientWidth;
+  const go = (i) => {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    track.scrollTo({
+      left: centre(slides[i]) - track.clientWidth / 2,
+      behavior: reduce.matches ? 'auto' : 'smooth',
+    });
+  };
+  // The slide in focus: the one nearest the middle; at the very start the
+  // first, at the very end the last (on a wide screen the edge slides
+  // cannot reach the middle).
+  const update = () => {
+    const x = track.scrollLeft;
+    const mid = x + track.clientWidth / 2;
+    let best = 0;
+    slides.forEach((s, i) => {
+      if (Math.abs(centre(s) - mid) < Math.abs(centre(slides[best]) - mid)) best = i;
+    });
+    if (x <= 2) best = 0;
+    if (x >= max() - 2) best = slides.length - 1;
+    current = best;
+    dots.forEach((d, i) => d.setAttribute('aria-current', i === best ? 'true' : 'false'));
+    prev.disabled = best === 0;
+    next.disabled = best === slides.length - 1;
+  };
+  let frame = 0;
+  track.addEventListener('scroll', () => {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(update);
+  }, { passive: true });
+  prev.addEventListener('click', () => go(current - 1));
+  next.addEventListener('click', () => go(current + 1));
+  dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
+  track.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(current - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(current + 1); }
+  });
+  prev.hidden = next.hidden = dotBox.hidden = false;
+  root.classList.add('ready');
+  update();
+})();
+</script>
+    </section>
     <p>KodProvera проверяет и расшифровывает IPS QR-коды на сербских квитанциях (уплатницах). Наведите камеру на код — или откройте картинку или PDF счёта, — и приложение покажет, что внутри: получателя, счёт, сумму, назначение, шифру платежа и позив на број.</p>
     <p class="notice">KodProvera — неофициальное приложение. Оно не связано с Народным банком Сербии (НБС), системой IPS, банками и государством. Его сделали энтузиасты, которым самим были нужны эти функции. Приложение не проводит и не инициирует платежи и не спрашивает данные карты или банка.</p>
     <p>Что умеет:</p>
