@@ -2,7 +2,7 @@
 
 The site of KodProvera: an unofficial app that checks and explains IPS QR
 codes on Serbian bills. Static HTML in four languages (English at the root,
-`/ru/`, `/sr/` — Serbian Cyrillic, `/sr-latn/`), published by GitHub Pages.
+`/ru/`, `/sr/` (Serbian Cyrillic), `/sr-latn/`), published by GitHub Pages.
 
 **Do not edit these files by hand.** They are generated from the app's
 repository (`src/tool/site.dart`; the documents are the app's own
