@@ -34,14 +34,13 @@
         <span aria-current="true">Srpski</span>
     </nav>
   </header>
-  <main>
+  <main class="home">
     <section class="hero">
       <img class="app-icon" src="../assets/icon.png" alt="" width="112" height="112">
-      <div>
-        <h1>KodProvera</h1>
-        <p class="tagline">Provera IPS QR na uplatnicama</p>
-        <p class="stores"><span class="badge">App Store</span><span class="badge">Google Play</span> Uskoro u App Store-u i na Google Play-u.</p>
-      </div>
+      <h1>KodProvera</h1>
+      <p class="tagline">Provera IPS QR na uplatnicama</p>
+      <p class="stores"><span class="badge">App Store</span><span class="badge">Google Play</span></p>
+      <p class="soon">Uskoro u App Store-u i na Google Play-u.</p>
     </section>
     <section class="carousel" aria-roledescription="carousel" aria-label="Snimci ekrana">
       <ul class="slides" tabindex="0">
@@ -52,9 +51,11 @@
         <li class="slide" role="group" aria-roledescription="slide" aria-label="Snimak ekrana 5 od 6"><picture><source srcset="../assets/shots/ios_6.9/sr_5_file_bills.webp" type="image/webp"><img src="../assets/shots/ios_6.9/sr_5_file_bills.jpg" width="249" height="541" loading="lazy" decoding="async" alt=""></picture></li>
         <li class="slide" role="group" aria-roledescription="slide" aria-label="Snimak ekrana 6 od 6"><picture><source srcset="../assets/shots/ios_6.9/sr_6_history.webp" type="image/webp"><img src="../assets/shots/ios_6.9/sr_6_history.jpg" width="249" height="541" loading="lazy" decoding="async" alt=""></picture></li>
       </ul>
-      <button type="button" class="nav prev" aria-label="Prethodni snimak ekrana" hidden>‹</button>
-      <button type="button" class="nav next" aria-label="Sledeći snimak ekrana" hidden>›</button>
-      <div class="dots" hidden><button type="button" aria-label="Snimak ekrana 1 od 6"><span></span></button><button type="button" aria-label="Snimak ekrana 2 od 6"><span></span></button><button type="button" aria-label="Snimak ekrana 3 od 6"><span></span></button><button type="button" aria-label="Snimak ekrana 4 od 6"><span></span></button><button type="button" aria-label="Snimak ekrana 5 od 6"><span></span></button><button type="button" aria-label="Snimak ekrana 6 od 6"><span></span></button></div>
+      <div class="controls">
+        <button type="button" class="nav prev" aria-label="Prethodni snimak ekrana" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="dots" hidden><button type="button" aria-label="Snimak ekrana 1 od 6"><span></span></button><button type="button" aria-label="Snimak ekrana 2 od 6"><span></span></button><button type="button" aria-label="Snimak ekrana 3 od 6"><span></span></button><button type="button" aria-label="Snimak ekrana 4 od 6"><span></span></button><button type="button" aria-label="Snimak ekrana 5 od 6"><span></span></button><button type="button" aria-label="Snimak ekrana 6 od 6"><span></span></button></div>
+        <button type="button" class="nav next" aria-label="Sledeći snimak ekrana" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
       <script>(() => {
   const root = document.currentScript.closest('.carousel');
   const track = root.querySelector('.slides');
@@ -64,9 +65,8 @@
   const dotBox = root.querySelector('.dots');
   const dots = [...dotBox.children];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  let current = 0;
+  let current = -1;
   const centre = (el) => el.offsetLeft + el.offsetWidth / 2;
-  const max = () => track.scrollWidth - track.clientWidth;
   const go = (i) => {
     i = Math.max(0, Math.min(slides.length - 1, i));
     track.scrollTo({
@@ -74,19 +74,18 @@
       behavior: reduce.matches ? 'auto' : 'smooth',
     });
   };
-  // The slide in focus: the one nearest the middle; at the very start the
-  // first, at the very end the last (on a wide screen the edge slides
-  // cannot reach the middle).
   const update = () => {
-    const x = track.scrollLeft;
-    const mid = x + track.clientWidth / 2;
+    const mid = track.scrollLeft + track.clientWidth / 2;
     let best = 0;
     slides.forEach((s, i) => {
       if (Math.abs(centre(s) - mid) < Math.abs(centre(slides[best]) - mid)) best = i;
     });
-    if (x <= 2) best = 0;
-    if (x >= max() - 2) best = slides.length - 1;
+    if (best === current) return;
     current = best;
+    slides.forEach((s, i) => {
+      const d = Math.abs(i - best);
+      s.dataset.pos = d === 0 ? 'active' : d === 1 ? 'near' : 'far';
+    });
     dots.forEach((d, i) => d.setAttribute('aria-current', i === best ? 'true' : 'false'));
     prev.disabled = best === 0;
     next.disabled = best === slides.length - 1;
@@ -96,9 +95,11 @@
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(update);
   }, { passive: true });
+  addEventListener('resize', () => { current = -1; update(); });
   prev.addEventListener('click', () => go(current - 1));
   next.addEventListener('click', () => go(current + 1));
   dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
+  slides.forEach((s, i) => s.addEventListener('click', () => { if (i !== current) go(i); }));
   track.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowLeft') { e.preventDefault(); go(current - 1); }
     if (e.key === 'ArrowRight') { e.preventDefault(); go(current + 1); }
@@ -109,6 +110,7 @@
 })();
 </script>
     </section>
+    <section class="about">
     <p>KodProvera proverava i tumači IPS QR kodove na srpskim uplatnicama. Usmerite kameru na kod — ili otvorite sliku ili PDF računa — i aplikacija pokazuje šta je u njemu: primaoca, račun, iznos, svrhu, šifru plaćanja i poziv na broj.</p>
     <p class="notice">KodProvera je nezvanična aplikacija. Nije povezana sa Narodnom bankom Srbije (NBS), sistemom IPS, bankama ni državom. Napravili su je entuzijasti kojima su te funkcije i samima bile potrebne. Aplikacija ne vrši i ne pokreće plaćanja i ne traži podatke o kartici ili banci.</p>
     <p>Šta radi:</p>
@@ -125,6 +127,7 @@
     <p>Privatnost: bez reklama, praćenja i prijave. Izveštaji o greškama i anonimna statistika — samo uz vašu saglasnost i bez podataka sa uplatnica.</p>
     <p>Pre plaćanja uporedite podatke sa uplatnicom: aplikacija ne garantuje da će banka ili blagajna prihvatiti kod.</p>
     <p class="links"><a href="../sr-latn/privacy/">Politika privatnosti</a> · <a href="../sr-latn/terms/">Uslovi korišćenja</a> · <a href="../sr-latn/support/">Podrška</a></p>
+    </section>
   </main>
   <footer>
     <nav>
